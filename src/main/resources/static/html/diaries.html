@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>일기 - MoodDiary</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/diaries.css">
+  <style>
+    .list{display:grid;gap:12px;margin-top:18px}
+    .row{border:1px solid #eee;border-radius:12px;padding:12px}
+    .row header{display:flex;justify-content:space-between;align-items:center}
+    .row .meta{font-size:13px;color:#666}
+    /* .row .sent{font-weight:600} */
+    .actions{display:flex;gap:8px}
+    textarea{width:100%;min-height:100px}
+    .write-controls{display:flex;gap:10px;align-items:center;margin:10px 0 4px}
+    .write-controls label{font-size:13px;color:#666}
+    .write-controls input[type="date"]{padding:6px 10px;border:1px solid #ddd;border-radius:8px}
+  </style>
+</head>
+<body class="container">
+  <header class="appbar">
+    <div class="brand">
+      <a href="/index.html" style="text-decoration:none"><strong>MoodDiary</strong></a>
+      <nav>
+        <a href="/html/diaries.html">일기</a>
+        <a href="/html/stats.html">통계</a>
+      </nav>
+    </div class="brand">
+    <div class="actions">
+      <button id="refreshBtn">새로고침</button>
+      <button id="logoutBtn">로그아웃</button>
+    </div>
+  </header>
+
+  <section class="card" style="margin-top:18px">
+    <h3>일기 작성</h3>
+
+    <div class="write-controls">
+      <label for="date">작성일</label>
+      <input type="date" id="date" />
+    </div>
+
+    <textarea id="content" placeholder="오늘의 감정과 생각을 적어 보세요..."></textarea>
+    <div class="actions" style="margin-top:10px">
+      <button class="primary" id="saveBtn">저장</button>
+    </div>
+    <p class="muted" id="hint">저장하면 AI 감정 분석이 자동으로 실행됩니다.</p>
+    <div id="msg" class="muted" style="color:#c00"></div>
+  </section>
+
+  <section style="margin-top:24px">
+    <h3>최근 일기</h3>
+    <div id="list" class="list"></div>
+  </section>
+
+  <script type="module" src="/js/diaries.js"></script>
+</body>
+</html>

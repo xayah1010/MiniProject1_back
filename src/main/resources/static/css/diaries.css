@@ -1,0 +1,33 @@
+.tag{
+  display:inline-block;
+  padding:2px 8px;
+  font-size:12px;
+  font-weight:600;
+  border-radius:999px;
+  border:1px solid transparent;
+  line-height:18px;
+}
+
+.tag--pos{
+	background:#E8F5E9;
+	color:#1B5E20;
+	border-color:#A5D6A7;
+}
+
+.tag--neu{
+	background:#EEF2F7;
+	color:#475569;
+	border-color:#CBD5E1;
+}
+
+.tag--neg{
+	background:#FEE2E2;
+	color:#7F1D1D;
+	border-color:#FCA5A5;
+}
+
+.tag--na {
+	background:#F1F5F9;
+	color:#64748B;
+	border-color:#E2E8F0;
+}

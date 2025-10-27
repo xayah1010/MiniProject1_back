@@ -1,0 +1,162 @@
+:root{
+	--fg:#111;--muted:#666
+}
+
+*{
+	box-sizing:border-bo
+}
+
+body{
+	font-family:system-ui,Segoe UI,Apple SD Gothic Neo,sans-serif;
+	color:var(--fg)
+}
+
+a,button{
+	appearance:none;
+	border:1px solid #ddd;
+	border-radius:10px;
+	padding:10px 14px;
+	font-size:15px;
+	background:#fff;
+	color:var(--fg);
+	text-decoration:none;
+	cursor:pointer
+}
+
+.primary{
+	background:#111;
+	color:#fff;
+	border-color:#111
+}
+
+.card{
+	background:#fff;
+	border:1px solid #eee;
+	border-radius:16px;
+	padding:28px;
+	box-shadow:0 4px 18px rgba(0,0,0,.06)
+}
+
+.muted{
+	color:var(--muted)
+}
+
+.container{
+	max-width:980px;
+	margin:32px auto;
+	padding:0 16px
+}
+
+header{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:12px;
+	flex-wrap:wrap
+}
+
+input,textarea,select{
+	padding:10px 12px;
+	border:1px solid #ddd;
+	border-radius:8px;
+	font-size:15px
+}
+
+.grid{
+	display:grid;
+	gap:24px
+}
+
+header.appbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  min-height:48px;
+}
+
+.appbar .brand{
+  display:flex;
+  align-items:center;
+  gap:12px; flex-wrap:wrap;
+  min-height:44px;
+}
+
+.appbar .brand strong{
+	font-size:20px;
+	line-height:1.2;
+	display:inline-block;
+}
+
+nav.tabs{
+	display:flex;
+	gap:8px;
+	flex-wrap:wrap;
+}
+
+a.chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:40px;
+  padding:0 14px;
+  border-radius:12px;
+}
+
+a,button{
+	line-height:1;
+}
+
+.badge{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  line-height:20px;
+  border:1px solid transparent;
+}
+
+.badge-pos{
+	background:#ecfdf5;
+	border-color:#a7f3d0;
+	color:#047857;
+}
+
+.badge-neu{
+	background:#f3f4f6;
+	border-color:#e5e7eb;
+	color:#374151;
+}
+
+.badge-neg{
+	background:#fef2f2;
+	border-color:#fecaca;
+	color:#b91c1c;
+}
+
+.badge-na {
+	background:#fff7ed;
+	border-color:#fed7aa;
+	color:#92400e;
+}
+
+button.primary, a.primary { 
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 16px;
+  border-radius:12px;
+  border:0;
+  background:#111;
+  color:#fff;
+  text-decoration:none; 
+  cursor:pointer;
+}
+
+.actions{
+  display:grid;
+  grid-template-columns: 1fr 1fr; /* 2개면 1:1 */
+  gap:8px;
+}

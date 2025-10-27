@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>MoodDiary 로그인</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/base.css">
+  <style>
+    .container{max-width:520px}
+    h1{font-size:22px}
+    form{display:grid;gap:12px;margin-top:16px}
+    .msg{margin-top:12px;color:#c00;white-space:pre-wrap}
+    .hint{color:#666;font-size:13px;margin-top:8px}
+  </style>
+</head>
+<body class="container">
+  <h1>로그인</h1>
+
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="이메일" required />
+    <input id="password" type="password" placeholder="비밀번호" required />
+    
+	<div class="actions">
+	  <button type="submit" class="primary">로그인</button>
+	  <a href="/html/signup.html" class="primary" role="button">회원가입</a>
+	</div>
+
+  </form>
+
+  
+  <div id="msg" class="msg"></div>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

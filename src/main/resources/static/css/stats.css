@@ -1,0 +1,79 @@
+#pieHint,#lineHint{
+	color:#666;
+	margin-top:6px
+}
+
+.card h3{margin:0 0 8px}
+
+.cal{
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap:10px;
+  user-select:none;
+}
+
+.cal .dow{
+  text-align:center;
+  font-size:12px;
+  color:#7b8794;
+  padding:6px 0;
+}
+
+.cal .cell{
+  border:1px solid #eee;
+  border-radius:12px;
+  min-height:84px;
+  background:#fff;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.cal .num{
+  font-size:12px;
+  color:#7b8794;
+}
+
+.cal .box{
+  flex:1;
+  border-radius:8px;
+  background:#f1f5f9;
+}
+
+.cal .empty{
+  background:transparent;
+  border-color:transparent;
+}
+
+.cal-legend{
+  margin-top:10px;
+  display:flex; 
+  align-items:center; 
+  gap:8px;
+}
+
+.cal-legend .grad{
+  height:10px;
+  flex:1;
+  border-radius:999px;
+  border:1px solid #e5e7eb;
+  background: linear-gradient(90deg,#ef4444 0%, #e5e7eb 50%, #22c55e 100%);
+}
+
+.grid.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .grid.grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.grid.grid-2 .card {
+  height: 100%;
+}
+

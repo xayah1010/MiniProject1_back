@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>MoodDiary</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/base.css">
+  <style>
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fafafa}
+    main{width:min(700px,92vw)}
+    h1{margin:0 0 10px;font-size:26px}
+    p{margin:8px 0}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    footer{margin-top:18px;font-size:12px;color:#9aa}
+  </style>
+</head>
+<body>
+  <main class="card" id="guest">
+    <h1>MoodDiary</h1>
+    <p class="muted">감정일기를 작성하면 AI가 자동으로 감정을 분석하고 요약해 줍니다.</p>
+    <div class="actions">
+      <a class="primary" href="/html/login.html">로그인 하러 가기</a>
+      <a href="/html/diaries.html">일기 페이지</a>
+      <a href="/html/stats.html">통계 페이지</a>
+    </div>
+    <footer>© MoodDiary</footer>
+  </main>
+
+  <main class="card" id="member" style="display:none">
+    <h1>반가워요! 😊</h1>
+    <p class="muted">바로 이어서 기록하거나 통계를 확인해 보세요.</p>
+    <div class="actions">
+      <a class="primary" href="/html/diaries.html">일기 쓰기 / 보기</a>
+      <a href="/html/stats.html">월간 통계</a>
+      <button id="logoutBtn" title="로그아웃">로그아웃</button>
+    </div>
+    <footer>© MoodDiary</footer>
+  </main>
+
+  <script type="module">
+    import { getToken, clearToken } from '/js/api.js';
+    const token = getToken();
+    if (token) {
+      document.getElementById('guest').style.display = 'none';
+      document.getElementById('member').style.display = 'block';
+    }
+    document.getElementById('logoutBtn')?.addEventListener('click', () => {
+      clearToken(); location.reload();
+    });
+  </script>
+</body>
+</html>

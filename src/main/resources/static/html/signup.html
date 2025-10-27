@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>회원가입 - MoodDiary</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <style>
+    body{max-width:420px;margin:40px auto;padding:0 16px}
+    h1{font-size:22px;margin-bottom:16px}
+    form{display:grid;gap:12px}
+    .field{display:grid;gap:6px}
+    input[type="email"],input[type="password"]{padding:10px;border:1px solid #ddd;border-radius:10px}
+    .hint{font-size:12px;color:#666}
+    .error{color:#c0392b;font-size:13px}
+    .success{color:#1b7f46;font-size:13px}
+    button{padding:12px;border:0;border-radius:12px;background:#111;color:#fff;cursor:pointer}
+    button[disabled]{opacity:.6;cursor:not-allowed}
+    .row{display:flex;justify-content:space-between;align-items:center}
+    .back{font-size:13px}
+  </style>
+</head>
+<body>
+  <h1>회원가입</h1>
+
+  <form id="signupForm" novalidate>
+    <div class="field">
+      <label for="email">이메일</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+      <div class="hint">로그인 아이디로 사용됩니다.</div>
+    </div>
+
+    <div class="field">
+      <label for="password">비밀번호</label>
+      <input id="password" name="password" type="password" placeholder="영문/숫자 포함 8~32자" autocomplete="new-password" required />
+      <div class="hint">영문과 숫자를 포함해 8~32자로 설정하세요.</div>
+    </div>
+
+    <div class="field">
+      <label for="password2">비밀번호 확인</label>
+      <input id="password2" name="password2" type="password" placeholder="비밀번호 다시 입력" autocomplete="new-password" required />
+    </div>
+
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px">
+      <input id="agree" type="checkbox" />
+      <span>이용약관 및 개인정보 처리방침에 동의합니다.</span>
+    </label>
+
+    <div id="msg" role="alert"></div>
+
+    <button id="submitBtn" type="submit">가입하기</button>
+    <div class="row">
+      <a class="back" href="/html/login.html">이미 계정이 있나요? 로그인</a>
+    </div>
+  </form>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const msg = document.getElementById('msg');
+    const btn = document.getElementById('submitBtn');
+
+    function showMsg(text, ok=false){
+      msg.textContent = text;
+      msg.className = ok ? 'success' : 'error';
+    }
+
+    function validEmail(v){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+    function validPassword(v){
+      return /[A-Za-z]/.test(v) && /\d/.test(v) && v.length>=8 && v.length<=32;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = ''; msg.className='';
+
+      const email = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      const pw2 = document.getElementById('password2').value;
+      const agree = document.getElementById('agree').checked;
+
+      // 클라이언트 검증
+      if(!validEmail(email)) return showMsg('이메일 형식을 확인하세요.');
+      if(!validPassword(pw)) return showMsg('비밀번호는 영문/숫자 포함 8~32자여야 합니다.');
+      if(pw !== pw2) return showMsg('비밀번호가 일치하지 않습니다.');
+      if(!agree) return showMsg('약관에 동의해 주세요.');
+
+      btn.disabled = true;
+
+      try{
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ email, password: pw })
+        });
+
+        const data = await res.json().catch(()=>({}));
+
+        if(res.ok){
+          showMsg('가입이 완료되었습니다. 로그인 페이지로 이동합니다.', true);
+          setTimeout(()=> location.href = '/html/login.html', 900);
+        }else{
+          // 서버 표준 에러 응답: {message, code,...} 가정
+          showMsg(data.message || '회원가입에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+        }
+      }catch(err){
+        showMsg('네트워크 오류가 발생했습니다. 연결을 확인해 주세요.');
+      }finally{
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
